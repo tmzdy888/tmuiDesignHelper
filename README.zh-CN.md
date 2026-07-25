@@ -19,13 +19,15 @@
 ### Windows
 
 1. 打开 [Releases](https://github.com/tmzdy888/tmuiDesignHelper/releases)。
-2. 下载 Windows 包（如 `v1.0.0.exe` 或发布页中的 Windows 压缩包）。
-3. 如需解压，解压后运行 `tmuiDesignHelper.exe`。
+2. 下载 Windows 包，例如 `tmuiDesignHelp_x86_64_1.0.0.exe`。
+3. 如需解压，解压后运行安装包 / `tmuiDesignHelper.exe`。
 
 ### macOS
 
 1. 打开 [Releases](https://github.com/tmzdy888/tmuiDesignHelper/releases)。
-2. 下载 macOS 包（如 `v1.0.0.dmg` 或 macOS 压缩包）。
+2. 按芯片下载对应包：
+   - Apple Silicon：`tmuiDesignHelp_arm64_1.0.0.dmg`
+   - Intel：`tmuiDesignHelp_amd64_1.0.0.dmg`
 3. 打开应用（若使用 `.dmg`，可先拖到「应用程序」）。
 
 #### 若提示「已损坏，无法打开」
@@ -61,7 +63,13 @@ xattr -cr ~/Downloads/tmuiDesignHelper.app
 
 应用内：**帮助 → 检查更新**。
 
-会对照 GitHub 发布标签 / 资源（Windows：`vX.Y.Z.exe`，macOS：`vX.Y.Z.dmg`）判断是否有新版本，并可下载安装包。
+会对照 GitHub **标签**（`vX.Y.Z`），并按本机系统/架构下载对应资源：
+
+| 平台 | 资源文件名 |
+|---|---|
+| macOS Apple Silicon | `tmuiDesignHelp_arm64_X.Y.Z.dmg` |
+| macOS Intel | `tmuiDesignHelp_amd64_X.Y.Z.dmg` |
+| Windows | `tmuiDesignHelp_x86_64_X.Y.Z.exe` |
 
 **帮助 → 历史版本** 打开完整发布页。
 
@@ -183,5 +191,5 @@ iOS 本地编译需要 Mac + Xcode。Windows 上仅可进行 Android 打包。
 | 登录失效 / 被踢下线 | 重新登录；同一账号通常仅绑定一台设备 |
 | 环境检测失败 | 在 **环境配置** 中复查 JDK / Android Platform / Gradle / 离线 SDK / HBuilderX |
 | Windows 上打 iOS 包 | 不支持，请使用装有 Xcode 的 Mac |
-| 检查不到更新 | 确认 Releases 上已有更新的 `vX.Y.Z.exe` / `.dmg`，并确保可访问 GitHub |
+| 检查不到更新 | 确认已有更新的标签 `vX.Y.Z`，且带有上表对应架构的资源文件；并确保可访问 GitHub |
 | 需要帮助 | **帮助 → 联系我**，或访问 https://xui.tmui.design |

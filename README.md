@@ -19,13 +19,15 @@ Desktop app for building **uni-app** / **uni-app x** Android and iOS packages lo
 ### Windows
 
 1. Open [Releases](https://github.com/tmzdy888/tmuiDesignHelper/releases).
-2. Download the Windows package (e.g. `v1.0.0.exe` or the Windows zip in the release).
-3. Unzip if needed, then run `tmuiDesignHelper.exe`.
+2. Download the Windows package, e.g. `tmuiDesignHelp_x86_64_1.0.0.exe`.
+3. Unzip if needed, then run the installer / `tmuiDesignHelper.exe`.
 
 ### macOS
 
 1. Open [Releases](https://github.com/tmzdy888/tmuiDesignHelper/releases).
-2. Download the macOS package (e.g. `v1.0.0.dmg` or the macOS zip).
+2. Download the matching Mac package:
+   - Apple Silicon: `tmuiDesignHelp_arm64_1.0.0.dmg`
+   - Intel: `tmuiDesignHelp_amd64_1.0.0.dmg`
 3. Open the app (drag to Applications if you use a `.dmg`).
 
 #### If macOS says the app is damaged / can’t be opened
@@ -61,7 +63,13 @@ Then open the app again.
 
 In the app: **Help → Check for Updates**.
 
-The app compares your version with GitHub release tags / assets (`vX.Y.Z.exe` on Windows, `vX.Y.Z.dmg` on macOS) and can download the newer package.
+The app compares your version with GitHub **tags** (`vX.Y.Z`) and downloads the matching asset for your OS/CPU:
+
+| Platform | Asset name |
+|---|---|
+| macOS Apple Silicon | `tmuiDesignHelp_arm64_X.Y.Z.dmg` |
+| macOS Intel | `tmuiDesignHelp_amd64_X.Y.Z.dmg` |
+| Windows | `tmuiDesignHelp_x86_64_X.Y.Z.exe` |
 
 **Help → Release History** opens the full releases page.
 
@@ -183,5 +191,5 @@ Packing quota is controlled by your membership. Contact support if the status sh
 | Login expired / kicked | Sign in again; only one device may be bound |
 | Environment check fails | Re-check JDK / Android platform / Gradle / offline SDK / HBuilderX in **Environment** |
 | iOS build on Windows | Not supported — use a Mac with Xcode |
-| No update found | Confirm a newer `vX.Y.Z.exe` / `.dmg` exists on Releases; network must reach GitHub |
+| No update found | Confirm a newer tag `vX.Y.Z` exists with the arch-matched asset above; network must reach GitHub |
 | Need help | **Help → Contact**, or https://xui.tmui.design |
