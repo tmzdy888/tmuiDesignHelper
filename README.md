@@ -2,11 +2,11 @@
 
 Desktop app for building **uni-app** / **uni-app x** Android and iOS packages locally: offline SDKs, HBuilderX resources, certificates, plugins, and compile commands in one place.
 
-[中文说明](./README.zh-CN.md)
+[Chinese documentation](./README.zh-CN.md)
 
 | | |
 |---|---|
-| **Display name** | tmuiDesign助手 |
+| **Display name** | tmuiDesign Helper |
 | **Package name** | `tmuiDesignHelper` |
 | **Releases** | https://github.com/tmzdy888/tmuiDesignHelper/releases |
 | **Support** | https://xui.tmui.design |
@@ -59,11 +59,11 @@ Then open the app again.
 
 ### Check for updates
 
-In the app: **帮助 → 检查更新** (Help → Check for updates).
+In the app: **Help → Check for Updates**.
 
 The app compares your version with GitHub release tags / assets (`vX.Y.Z.exe` on Windows, `vX.Y.Z.dmg` on macOS) and can download the newer package.
 
-**帮助 → 历史版本** opens the full releases page.
+**Help → Release History** opens the full releases page.
 
 ---
 
@@ -74,28 +74,28 @@ Login is required for packing (membership and build quota are checked on the ser
 1. Launch the app → login window.
 2. Enter **email**, **password**, and **captcha**.
 3. Optional: remember email/password.
-4. **注册** opens the account site (default: https://store.tmui.design/login).
+4. **Register** opens the account site (default: https://store.tmui.design/login).
 
 Notes:
 
 - The device is bound by a machine code (single-device policy).
 - Session data is stored under `~/.tmui4xbuildapp` and expires after a few days; sign in again if prompted.
-- The status bar shows account, pack quota (**可打包** / **不可打包** / unlimited), **刷新**, and **退出**.
+- The status bar shows account, pack quota (**Packing allowed** / **Packing not allowed** / unlimited), **Refresh**, and **Sign out**.
 
 ---
 
 ## First-time environment setup
 
-Open **配置 → 环境配置** (Config → Environment).
+Open **Config → Environment**.
 
 ### Android (Windows & macOS)
 
-| Field (UI) | What to set |
+| Field | What to set |
 |---|---|
 | **JDK Home** | JDK 17 recommended (e.g. Amazon Corretto) |
 | **AndroidSdkPlatform** | An `platforms/android-*` folder under your Android SDK |
-| **Gradle 发行包** | Local Gradle distribution matching the project wrapper |
-| **离线 SDK 版本** | Add uni-app x and/or classic uni-app offline SDK paths; bind the matching **HBuilderX** app path per SDK version |
+| **Gradle distribution** | Local Gradle distribution matching the project wrapper |
+| **Offline SDK versions** | Add uni-app x and/or classic uni-app offline SDK paths; bind the matching **HBuilderX** app path per SDK version |
 
 ### iOS (macOS only)
 
@@ -105,27 +105,27 @@ iOS local builds require a Mac with Xcode. On Windows you can build Android pack
 
 ### Certificates
 
-**配置 → 证书管理** — store Android keystore / iOS `.p12` + `.mobileprovision` packages per project, or fill paths on the Android / iOS tabs.
+**Config → Certificate Manager** — store Android keystore / iOS `.p12` + `.mobileprovision` packages per project, or fill paths on the Android / iOS tabs.
 
 ---
 
 ## Typical workflow
 
-1. **文件 → 打开** or use **选择** — pick your uni-app / uni-app x project root.
-2. Click **刷新项目** — scan `manifest`, modules, and environment.
-3. Check **扫描摘要**, **环境检测**, **离线SDK模块**, and **项目模块**.
+1. **File → Open** or use **Browse** — pick your uni-app / uni-app x project root.
+2. Click **Refresh Project** — scan `manifest`, modules, and environment.
+3. Check **Scan Summary**, **Environment Check**, **Offline SDK Modules**, and **Project Modules**.
 4. On the **Android** or **iOS** tab, confirm offline SDK, package id / signing, ABI, release format (APK / AAB), etc.
-5. Optional: **生成打包资源** — run HBuilderX local-pack resource generation for the chosen platform.
-6. **编译Debug** — custom debug base; or **发布正式包** — release APK/AAB/IPA.
-7. **运行调试** — pick device / simulator and run with the debug log window.
+5. Optional: **Generate Pack Resources** — run HBuilderX local-pack resource generation for the chosen platform.
+6. **Build Debug** — custom debug base; or **Publish Release** — release APK/AAB/IPA.
+7. **Run & Debug** — pick device / simulator and run with the debug log window.
 
 ### Pack modes (auto-detected, read-only)
 
-| UI label | Meaning |
+| Mode | Meaning |
 |---|---|
-| **x（非蒸汽）** | uni-app x (supported) |
+| **x (non-steam)** | uni-app x (supported) |
 | **uniapp** | Classic uni-app (supported; needs offline AppKey) |
-| **x（蒸汽）** | Detected but **not supported** yet |
+| **x (steam)** | Detected but **not supported** yet |
 
 ### Outputs
 
@@ -135,31 +135,31 @@ iOS local builds require a Mac with Xcode. On Windows you can build Android pack
 | `~/.tmui4xbuildapp/outputs` | Release/debug artifacts (apk / aab / ipa) |
 | Project `unpackage/debug` or `dist/debug` | Debug base copy into the uni-app project |
 
-**配置 → 清理 → 产物清理…** removes artifacts under outputs.  
-**清理工程缓存** clears workspace only (not your source project or outputs).
+**Config → Cleanup → Clean Artifacts…** removes artifacts under outputs.  
+**Clean Project Cache** clears workspace only (not your source project or outputs).
 
 ---
 
-## Main menus (UI labels)
+## Main menus
 
-### 文件 (File)
+### File
 
 Open project · Recent projects · Exit
 
-### 配置 (Config)
+### Config
 
 Environment · Certificate manager · Cleanup · Save / Export / Import config
 
-### 快捷工具 (Tools)
+### Tools
 
 | Menu | Purpose |
 |---|---|
-| **应用图标制作** | Make app icons from a square PNG (≥1024) and apply to the project |
-| **Android 启动图设计** | Nine-patch splash designer |
-| **iOS 启动图设计** | LaunchScreen storyboard export |
-| **APK 加固/重签名** | Inspect, harden, and resign APKs you own or are authorized to process |
+| **App Icon Maker** | Make app icons from a square PNG (≥1024) and apply to the project |
+| **Android Splash Designer** | Nine-patch splash designer |
+| **iOS Splash Designer** | LaunchScreen storyboard export |
+| **APK Harden / Resign** | Inspect, harden, and resign APKs you own or are authorized to process |
 
-### 帮助 (Help)
+### Help
 
 About · Contact (WeChat QR) · Check for updates · Release history · Usage limit
 
@@ -167,11 +167,11 @@ About · Contact (WeChat QR) · Check for updates · Release history · Usage li
 
 ## Usage limit
 
-**帮助 → 使用限制**
+**Help → Usage Limit**
 
 > Personal use only. Redistribution is not allowed.
 
-Packing quota is controlled by your membership. Contact support if the status shows **不可打包**.
+Packing quota is controlled by your membership. Contact support if the status shows **Packing not allowed**.
 
 ---
 
@@ -181,7 +181,7 @@ Packing quota is controlled by your membership. Contact support if the status sh
 |---|---|
 | macOS says the app is damaged / won’t open | **Privacy & Security → Open Anyway**, or run `xattr -cr /Applications/tmuiDesignHelper.app` (see [macOS install notes](#if-macos-says-the-app-is-damaged--cant-be-opened)) |
 | Login expired / kicked | Sign in again; only one device may be bound |
-| Environment check fails | Re-check JDK / Android platform / Gradle / offline SDK / HBuilderX in **环境配置** |
+| Environment check fails | Re-check JDK / Android platform / Gradle / offline SDK / HBuilderX in **Environment** |
 | iOS build on Windows | Not supported — use a Mac with Xcode |
 | No update found | Confirm a newer `vX.Y.Z.exe` / `.dmg` exists on Releases; network must reach GitHub |
-| Need help | **帮助 → 联系我**, or https://xui.tmui.design |
+| Need help | **Help → Contact**, or https://xui.tmui.design |
